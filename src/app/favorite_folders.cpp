@@ -4,6 +4,7 @@
 
 #include "app/favorite_folders.h"
 
+#include "app/file/file.h"
 #include "app/ini_file.h"
 #include "base/fs.h"
 #include "fmt/format.h"
@@ -33,8 +34,10 @@ FavoriteEntry::FavoriteEntry(const std::string& path,
 base::paths FavoriteEntry::listFiles()
 {
   base::paths files;
+  const base::paths extensions = get_readable_extensions();
   for (const auto& file : base::list_files(m_path, base::ItemType::Files)) {
-    files.push_back(base::join_path(m_path, file));
+    if (base::has_file_extension(file, extensions))
+      files.push_back(base::join_path(m_path, file));
   }
 
   return files;
